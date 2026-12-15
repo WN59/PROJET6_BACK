@@ -48,6 +48,27 @@ To run correctly the application with docker after you building it with tag work
 docker compose up -d
 ```
 
+## Local development
+
+Prerequisites:
+
+- JDK 21 (Gradle 8.7 cannot run on a newer JDK). If several JDKs are installed, point `JAVA_HOME` to JDK 21 before running Gradle.
+- Docker, to run the PostgreSQL 13 database.
+- Port `8080` (API) and port `5432` (PostgreSQL) must be free.
+
+Start a local database matching `application.properties`:
+
+```bash
+docker run -d --name workshops-db -p 5432:5432 \
+  -e POSTGRES_USER=workshops_user -e POSTGRES_PASSWORD=oc2024 -e POSTGRES_DB=workshopsdb \
+  postgres:13
+```
+
+Then run `./gradlew bootRun`. Hibernate creates the tables on startup (`ddl-auto=update`).
+
+- Swagger UI: http://localhost:8080/
+- API endpoints are prefixed with `/api` (for example `GET http://localhost:8080/api/workshops`).
+
 ## Configuration
 
 You can configure the application with these environment variables
