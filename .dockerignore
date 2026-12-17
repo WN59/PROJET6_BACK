@@ -1,0 +1,26 @@
+# Build outputs and caches are recreated inside the image
+build
+.gradle
+bin
+out
+src/main/java-generated
+test-results
+
+# Version control, editors and docs
+.git
+.gitignore
+.gitattributes
+.editorconfig
+.idea
+.vscode
+*.md
+
+# Local secrets and deployment files not needed to build the app
+.env
+.env.example
+k8s
+values.tpl.yaml
+db
+Dockerfile
+.dockerignore
+docker-compose.yml
