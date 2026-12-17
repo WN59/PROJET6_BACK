@@ -42,11 +42,18 @@ To compile and run the application locally, follow these steps:
    ```
    For production, package the application as WAR and use a tomcat server
 
-To run correctly the application with docker after you building it with tag workshop-organizer, run the following
+## Run with Docker
+
+The `Dockerfile` uses a multi-stage build: a JDK 21 stage packages the executable WAR with the Gradle wrapper and extracts its Spring Boot layers, then a Temurin JRE 21 stage runs the application as the non-root `spring` user. Tests are not run during the image build: the CI pipeline runs them.
+
+`docker-compose.yml` starts the API and a PostgreSQL 13 database. The API waits for the database health check before starting, and the data is kept in the `db-data` volume.
 
 ```bash
-docker compose up -d
+cp .env.example .env   # optional: the defaults match application.properties
+docker compose up -d --build
 ```
+
+The API is then available on http://localhost:8080 (Swagger UI) and http://localhost:8080/api/workshops. Check the health of both containers with `docker compose ps`. `docker compose down` stops them and keeps the data; `docker compose down -v` also deletes the database volume.
 
 ## Local development
 
