@@ -40,9 +40,6 @@ public class NotionServiceTest {
     }
 
     @Test
-    void brokenOnPurpose() { org.junit.jupiter.api.Assertions.fail("volontaire"); }
-
-    @Test
     void createNotion() {
 
         Mockito.when(notionRepository.save(Mockito.any(NotionModel.class)))
