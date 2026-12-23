@@ -41,3 +41,6 @@ out/
 java-generated/
 ### Local environment (secrets) ###
 .env
+
+### Test reports collected by run-tests.sh ###
+/test-results/

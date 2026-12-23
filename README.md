@@ -94,6 +94,22 @@ We take testing seriously! To verify the correctness of our application, run the
 
 During execution junit reports are generated in the `build/test-results/test` folder.
 
+### Unified test script
+
+`run-tests.sh` is the same file in the back-end and front-end repositories. It detects the project type (Gradle or npm), checks the required tools, runs the unit tests and collects the JUnit XML reports in `test-results/`. The CI pipeline is meant to use it too.
+
+```bash
+./run-tests.sh
+```
+
+On Windows, run it from Git Bash. `JAVA_HOME` must point to a JDK 21, the version declared in `system.properties`.
+
+| Exit code | Meaning |
+|-----------|---------|
+| `0` | All tests passed |
+| `1` | At least one test failed |
+| `2` | The tests could not run (missing tool, wrong JDK, compilation error...) |
+
 ## Packaging
 
 When you’re ready to package the application for deployment, create a deployable WAR file:
