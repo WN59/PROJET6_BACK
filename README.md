@@ -130,6 +130,21 @@ docker pull ghcr.io/wn59/projet6_back:<tag>
 
 The API needs a PostgreSQL database: `docker-compose.yml` shows the required `SPRING_DATASOURCE_*` variables.
 
+### Releases
+
+On every push to `main`, once the image is published, the `Release` job runs [semantic-release](https://semantic-release.gitbook.io/). It reads the [Conventional Commits](https://www.conventionalcommits.org/) since the last version and decides the next one:
+
+| Commit on `main` | Release |
+|---|---|
+| `fix: ...` | patch (`1.0.1`) |
+| `feat: ...` | minor (`1.1.0`) |
+| `feat!: ...` or `BREAKING CHANGE:` in the footer | major (`2.0.0`) |
+| `docs:`, `test:`, `ci:`, `chore:`... | none |
+
+Pull requests are squashed, so the pull request title is the commit message that counts.
+
+For each release, `set-version.sh` writes the version in `build.gradle`, the image `ghcr.io/wn59/projet6_back:<version>` is pushed, then the `v<version>` tag and the GitHub release with its changelog are created. The updated file is not committed: `main` is protected, and the Git tag is the source of truth. The settings are in `.releaserc.yml`.
+
 ## Packaging
 
 When you’re ready to package the application for deployment, create a deployable WAR file:
